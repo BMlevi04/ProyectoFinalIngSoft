@@ -1,0 +1,24 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.13"
+      - run: python -m venv venv
+      - run: |
+          source venv/bin/activate
+          pip install --upgrade pip
+          pip install fastapi "uvicorn[standard]" pytest
+      - run: |
+          source venv/bin/activate
+          pytest --cov=app tests/
